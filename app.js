@@ -19,6 +19,13 @@ const elements = {
 const state = { words: [], mode: '', index: 0, correct: 0, wrong: 0 };
 const dataSet = new URLSearchParams(location.search).get('set') || new URLSearchParams(location.search).get('data') || 'sangwon-2026-09-14';
 
+function shuffleWords(words) {
+  for (let index = words.length - 1; index > 0; index -= 1) {
+    const randomIndex = Math.floor(Math.random() * (index + 1));
+    [words[index], words[randomIndex]] = [words[randomIndex], words[index]];
+  }
+}
+
 function showScreen(screenId) {
   elements.screens.forEach((screen) => screen.classList.toggle('hidden', screen.id !== screenId));
 }
@@ -32,6 +39,7 @@ function parseTsv(text) {
 
 function startRound(mode) {
   Object.assign(state, { mode, index: 0, correct: 0, wrong: 0 });
+  shuffleWords(state.words);
   showScreen('quiz-screen');
   renderQuestion();
 }
