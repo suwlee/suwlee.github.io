@@ -72,7 +72,8 @@ function grade(isCorrect) {
 async function loadWords() {
   elements.setName.textContent = dataSet;
   try {
-    const response = await fetch(`data/${encodeURIComponent(dataSet)}.tsv`);
+    const filePath = `data/${encodeURIComponent(dataSet)}.tsv`;
+    const response = await fetch(`${filePath}?v=${Date.now()}`, { cache: 'no-store' });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     state.words = parseTsv(await response.text());
     if (!state.words.length) throw new Error('유효한 단어가 없습니다.');
