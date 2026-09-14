@@ -1,0 +1,54 @@
+:root {
+  color: #211f1b;
+  background: #f7f3eb;
+  font-family: Inter, Pretendard, "Noto Sans KR", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; }
+button { font: inherit; }
+.app-shell { width: min(100%, 720px); min-height: 100vh; margin: 0 auto; padding: 26px 24px 36px; }
+.site-header { display: flex; align-items: center; justify-content: space-between; min-height: 30px; }
+.brand { color: inherit; font-size: 17px; font-weight: 800; letter-spacing: -1px; text-decoration: none; }
+.set-name { color: #807970; font-size: 13px; }
+.screen { min-height: calc(100vh - 92px); }
+.centered-screen { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.hidden { display: none !important; }
+.eyebrow { margin: 0 0 14px; color: #eb5c33; font-size: 12px; font-weight: 800; letter-spacing: .14em; }
+h1 { margin: 0; font-size: clamp(34px, 8vw, 54px); line-height: 1.16; letter-spacing: -2.8px; }
+.description { margin: 22px 0 0; color: #716b63; line-height: 1.6; }
+.description strong { color: #211f1b; }
+.mode-buttons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; width: min(100%, 480px); margin-top: 38px; }
+.mode-button, .primary-button, .grade-button { border: 0; border-radius: 14px; cursor: pointer; transition: transform .15s ease, box-shadow .15s ease; }
+.mode-button:hover, .primary-button:hover, .grade-button:hover { transform: translateY(-2px); }
+.mode-button { display: flex; min-height: 126px; padding: 20px; flex-direction: column; align-items: flex-start; justify-content: space-between; background: #fffdf8; color: #211f1b; box-shadow: 0 3px 12px #4c42331a; text-align: left; }
+.mode-button span { color: #8a8176; font-size: 13px; }
+.mode-button b { font-size: 18px; letter-spacing: -1px; }
+.quiz-screen { display: flex; flex-direction: column; padding-top: 38px; }
+.progress-row { display: flex; align-items: center; gap: 12px; color: #807970; font-size: 13px; font-variant-numeric: tabular-nums; }
+.progress-track { flex: 1; height: 4px; overflow: hidden; border-radius: 2px; background: #e5ded1; }
+#progress-bar { width: 0; height: 100%; border-radius: inherit; background: #eb5c33; transition: width .3s ease; }
+.card { flex: 1; min-height: 300px; margin: 30px 0; perspective: 1100px; }
+.card-inner { position: relative; width: 100%; height: 100%; min-height: 300px; transform-style: preserve-3d; transition: transform .55s cubic-bezier(.2,.7,.2,1); }
+.card.is-flipped .card-inner { transform: rotateY(180deg); }
+.card-face { position: absolute; display: flex; width: 100%; height: 100%; min-height: 300px; padding: 36px 26px; flex-direction: column; align-items: center; justify-content: center; border-radius: 22px; backface-visibility: hidden; box-shadow: 0 12px 34px #4c42331c; text-align: center; }
+.card-front { background: #fffdf8; }
+.card-back { background: #e95b33; color: white; transform: rotateY(180deg); }
+.card-label { position: absolute; top: 24px; margin: 0; color: #938a7e; font-size: 11px; font-weight: 800; letter-spacing: .15em; }
+.card-back .card-label { color: #ffdbd0; }
+.card-word { margin: 0; font-size: clamp(32px, 8.5vw, 64px); font-weight: 800; line-height: 1.24; letter-spacing: -2px; overflow-wrap: anywhere; }
+.quiz-actions { min-height: 64px; }
+.primary-button { width: 100%; min-height: 64px; background: #211f1b; color: white; font-weight: 800; }
+.grading-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.grade-button { min-height: 64px; font-size: 21px; font-weight: 800; }
+.grade-button span { margin-left: 7px; font-size: 14px; }
+.wrong { background: #eadfd5; color: #6e5140; }
+.correct { background: #211f1b; color: #fff; }
+.result-grid { display: grid; grid-template-columns: repeat(3, 1fr); width: min(100%, 480px); margin: 36px 0; padding: 22px 10px; border-radius: 18px; background: #fffdf8; box-shadow: 0 3px 12px #4c42331a; }
+.result-grid div { display: grid; gap: 6px; border-right: 1px solid #e8e1d7; }
+.result-grid div:last-child { border: 0; }
+.result-grid span { color: #807970; font-size: 12px; }
+.result-grid strong { font-size: 25px; letter-spacing: -1px; }
+.text-link { margin-top: 24px; color: #eb5c33; font-weight: 700; }
+@media (max-height: 700px) { .card, .card-inner, .card-face { min-height: 230px; } .quiz-screen { padding-top: 20px; } }
+@media (max-width: 420px) { .app-shell { padding-inline: 18px; } .mode-buttons { gap: 9px; } .mode-button { padding: 16px; min-height: 112px; } .mode-button b { font-size: 16px; } }

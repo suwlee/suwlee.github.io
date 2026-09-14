@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f3eb" />
+    <title>Word Perfect</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="site-header">
+        <a class="brand" href="./">word perfect</a>
+        <span id="set-name" class="set-name" aria-live="polite"></span>
+      </header>
+
+      <section id="loading-screen" class="screen centered-screen" aria-live="polite">
+        <p>단어장을 불러오는 중입니다.</p>
+      </section>
+
+      <section id="error-screen" class="screen centered-screen hidden" aria-live="assertive">
+        <p class="eyebrow">DATA NOT FOUND</p>
+        <h1>단어장을 불러올 수 없어요.</h1>
+        <p id="error-message" class="description"></p>
+        <a class="text-link" href="?set=sangwon-2026-09-14">예제 단어장으로 시작하기</a>
+      </section>
+
+      <section id="mode-screen" class="screen centered-screen hidden">
+        <p class="eyebrow">READY TO START</p>
+        <h1>어느 방향으로<br />연습할까요?</h1>
+        <p class="description"><strong id="word-count">0</strong>개의 단어를 모두 풀어봅니다.</p>
+        <div class="mode-buttons">
+          <button class="mode-button" type="button" data-mode="en-ko">
+            <span>English</span>
+            <b>영어 → 한국어</b>
+          </button>
+          <button class="mode-button" type="button" data-mode="ko-en">
+            <span>한국어</span>
+            <b>한국어 → 영어</b>
+          </button>
+        </div>
+      </section>
+
+      <section id="quiz-screen" class="screen quiz-screen hidden">
+        <div class="progress-row">
+          <span id="progress-text">1 / 1</span>
+          <div class="progress-track" aria-hidden="true"><div id="progress-bar"></div></div>
+        </div>
+        <article id="card" class="card" aria-live="polite">
+          <div class="card-inner">
+            <div class="card-face card-front">
+              <p id="prompt-label" class="card-label">ENGLISH</p>
+              <p id="question" class="card-word"></p>
+            </div>
+            <div class="card-face card-back">
+              <p class="card-label">ANSWER</p>
+              <p id="answer" class="card-word"></p>
+            </div>
+          </div>
+        </article>
+        <div class="quiz-actions">
+          <button id="reveal-button" class="primary-button" type="button">정답 확인</button>
+          <div id="grading-buttons" class="grading-buttons hidden">
+            <button id="wrong-button" class="grade-button wrong" type="button">X <span>다시 보기</span></button>
+            <button id="correct-button" class="grade-button correct" type="button">O <span>알아요</span></button>
+          </div>
+        </div>
+      </section>
+
+      <section id="result-screen" class="screen centered-screen hidden">
+        <p class="eyebrow">ROUND COMPLETE</p>
+        <h1>한 라운드를<br />완료했어요.</h1>
+        <div class="result-grid" aria-label="결과 통계">
+          <div><span>정답</span><strong id="correct-count">0</strong></div>
+          <div><span>오답</span><strong id="wrong-count">0</strong></div>
+          <div><span>정답률</span><strong id="accuracy">0%</strong></div>
+        </div>
+        <button id="restart-button" class="primary-button" type="button">다시 연습하기</button>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
