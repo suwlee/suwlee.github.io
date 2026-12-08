@@ -1,0 +1,38 @@
+[
+  {
+    "no": "Ⅸ",
+    "name": "민주주의와 시민",
+    "topics": [
+      "topics/050.json",
+      "topics/054.json",
+      "topics/058.json"
+    ]
+  },
+  {
+    "no": "Ⅹ",
+    "name": "정치과정과 시민 참여",
+    "topics": [
+      "topics/070.json",
+      "topics/074.json",
+      "topics/078.json"
+    ]
+  },
+  {
+    "no": "Ⅺ",
+    "name": "일상생활과 법",
+    "topics": [
+      "topics/090.json",
+      "topics/094.json",
+      "topics/098.json"
+    ]
+  },
+  {
+    "no": "Ⅻ",
+    "name": "인권과 기본권",
+    "topics": [
+      "topics/110.json",
+      "topics/114.json",
+      "topics/118.json"
+    ]
+  }
+]

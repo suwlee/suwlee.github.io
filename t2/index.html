@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#174f42">
+  <meta name="description" content="중학 사회 1-2 개념을 단원별 플립카드로 복습하세요. 내 학습 기록에 따라 문제가 달라집니다.">
+  <title>사회 한 장 · 중학 사회 1-2 개념 카드</title>
+  <link rel="stylesheet" href="./css/study.css">
+</head>
+<body>
+  <header class="masthead"><div class="wrap">
+    <div class="brand"><svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect x="5" y="6" width="21" height="26" rx="4" transform="rotate(-11 15 19)" fill="#f9dd80" stroke="#174f42" stroke-width="1.5"/><rect x="10" y="4" width="21" height="26" rx="4" fill="#174f42"/><path d="M15 12h11M15 17h8" stroke="#fffefa" stroke-width="2" stroke-linecap="round"/></svg>사회 한 장</div>
+    <p class="edition">중학 사회 1-2 <span>2022 개정</span></p>
+  </div></header>
+  <main class="wrap">
+    <noscript><p>이 퀴즈를 풀려면 브라우저의 자바스크립트를 켜 주세요.</p></noscript>
+    <section id="boot" class="intro" aria-live="polite"><p class="kicker">사회 개념 카드</p><h1 id="boot-title">카드를 준비하고 있어요…</h1><p id="boot-message" class="muted">파일을 직접 열었다면 GitHub Pages나 로컬 웹 서버 주소로 접속해 주세요.</p><button type="button" class="btn secondary" id="retry" hidden>다시 불러오기</button></section>
+    <section id="setup" hidden>
+      <div class="intro"><p class="kicker">사회 개념 카드</p><h1 id="setup-title" tabindex="-1">어디부터 공부할까요?</h1><p>단원을 고르고, 카드를 뒤집어 내 답을 확인해 보세요.</p></div>
+      <div class="setup-grid">
+        <section class="scope" id="scope" aria-labelledby="scope-title">
+          <div class="row scope-bar"><h2 id="scope-title">출제 범위 <small id="scope-count" aria-live="polite"></small></h2><label class="check-all"><input id="all-topics" type="checkbox" checked>전체 선택</label></div>
+          <div id="units"></div>
+          <button type="button" data-start class="btn primary mobile-start"></button>
+        </section>
+        <aside class="summary" aria-labelledby="set-title"><i class="mini-deck" aria-hidden="true"></i>
+          <h2 id="set-title">나의 학습 세트</h2>
+          <p class="summary-label">선택 범위에서 풀어본 문제</p>
+          <p class="big-count"><b id="seen">0</b> / <span id="available">0</span>문제</p>
+          <progress id="scope-progress" value="0" max="1" aria-label="선택 범위 학습 현황"></progress>
+          <fieldset><legend>한 세트 분량</legend><div class="sizes" id="sizes">
+            <label><input type="radio" name="size" value="5"><span>5문제</span></label><label><input type="radio" name="size" value="10" checked><span>10문제</span></label><label><input type="radio" name="size" value="20"><span>20문제</span></label><label><input type="radio" name="size" value="all"><span>전체</span></label>
+          </div></fieldset>
+          <button type="button" data-start class="btn start"></button>
+          <p id="set-hint" class="hint"></p>
+        </aside>
+      </div>
+    </section>
+    <section id="quiz" class="study" aria-label="퀴즈 풀기" hidden>
+      <div class="row quiz-bar"><button type="button" class="back-link" data-home>← 범위 설정</button><p class="session-count">이번 세트 <b id="round-count"></b> 완료</p></div>
+      <progress id="round-progress" value="0" max="1" aria-label="이번 세트 진행률"></progress>
+      <p class="trail" id="trail"></p>
+      <div class="stage" id="stage"></div>
+      <p class="coverage-note" id="quiz-scope"></p>
+    </section>
+    <section id="result" class="finish" hidden>
+      <span class="seal" aria-hidden="true">✓</span><p class="kicker">복습 기록</p><h1 id="result-title" tabindex="-1">세트 완료!</h1>
+      <p id="result-count"></p><div class="result-grid"><div>O · 맞혔어요<b id="result-o"></b></div><div>X · 다시 볼래요<b id="result-x"></b></div></div>
+      <p class="coverage-note" id="result-scope"></p>
+      <div class="finish-actions"><button type="button" class="btn secondary" data-home>범위 다시 고르기</button><button type="button" class="btn primary" id="next-set">같은 범위로 다음 세트 →</button></div>
+    </section>
+  </main>
+  <footer class="wrap footer"><p id="storage-note" role="status"></p><p>한끝 중학 사회 1-2 (2022 개정) 개념 정리를 바탕으로 새로 구성한 복습 카드입니다.</p></footer>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
