@@ -18,7 +18,7 @@ export function buildCatalog(chapters) {
       }
     }
   }
-  return { chapters, topics, cards };
+  return { chapters, topics, cards, coreCards: cards.filter(q => q.core === true) };
 }
 
 export function weight({ o = 0, x = 0 } = {}) {

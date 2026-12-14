@@ -1,10 +1,12 @@
-import { buildCatalog, choices, deal } from './deck.js';
+import { buildCatalog, choices, deal } from './deck.js?v=2';
 
 const $ = selector => document.querySelector(selector);
 // JSON에 수식이나 꺾쇠가 들어가더라도 문항 내용은 HTML이 아닌 텍스트로 표시한다.
 const esc = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 
 async function readJson(url) {
+  // 앱을 갱신할 때 핵심 문항 표시가 없는 이전 JSON 캐시를 쓰지 않는다.
+  url.search = new URL(import.meta.url).search;
   const response = await fetch(url);
   if (!response.ok) throw new Error(`${url.pathname.split('/').pop()} · HTTP ${response.status}`);
   return response.json();
@@ -32,7 +34,7 @@ async function load() {
   }
 }
 
-function mount({ chapters, topics, cards }) {
+function mount({ chapters, topics, cards, coreCards }) {
   const selected = new Set(topics.keys());
   const storageKey = 'sahoe-hanjang.social-1-2.v1';
   let canStore = true;
@@ -95,11 +97,16 @@ function mount({ chapters, topics, cards }) {
 
   function view(id) { for (const screen of ['setup', 'quiz', 'result']) $(`#${screen}`).hidden = screen !== id; }
   function focusOn(selector, toTop = false) { $(selector).focus({ preventScroll:true }); if (toTop) window.scrollTo(0, 0); }
-  function coverage(pool) { return `선택 범위 누적 · ${pool.length}문제 중 ${seenCount(pool)}문제를 풀었어요.`; }
-  function start() {
-    const pool = scopePool();
+  function coverage() {
+    const { isCore, pool } = round;
+    return `${isCore ? '핵심 테스트' : '선택 범위'} 누적 · ${pool.length}문제 중 ${seenCount(pool)}문제를 풀었어요.`;
+  }
+  function start(isCore) {
+    const pool = isCore ? coreCards : scopePool();
     if (!pool.length) return;
-    round = { pool, hand: deal(pool, setSize(pool.length), history), done: 0, correct: 0, flipped: false };
+    const size = isCore ? pool.length : setSize(pool.length);
+    round = { isCore, pool, hand: deal(pool, size, history), done: 0, correct: 0, flipped: false };
+    $('#round-name').textContent = isCore ? '핵심 테스트' : '이번 세트';
     view('quiz');
     showCard();
   }
@@ -121,7 +128,7 @@ function mount({ chapters, topics, cards }) {
     $('#round-count').textContent = `${round.done} / ${round.hand.length}문제`;
     meter('#round-progress', round.done, round.hand.length);
     $('#trail').textContent = `${chapter.no}. ${chapter.name} › ${topic.title}`;
-    $('#quiz-scope').textContent = coverage(round.pool);
+    $('#quiz-scope').textContent = coverage();
     $('#stage').innerHTML = `<div class="rotator">
       <article class="face front ${options.length ? '' : 'short'}" aria-label="문제 면">
         <div class="card-meta"><span class="tag">${options.length ? '오지선다형' : '단답형'}</span><span>${ref}</span></div>
@@ -164,10 +171,12 @@ function mount({ chapters, topics, cards }) {
     round.done++;
     if (mark === 'o') round.correct++;
     if (round.done < round.hand.length) { showCard(); return; }
+    $('#result-title').textContent = round.isCore ? '핵심 테스트 완료!' : '세트 완료!';
+    $('#next-set').textContent = round.isCore ? '핵심 테스트 다시 풀기 →' : '같은 범위로 다음 세트 →';
     $('#result-count').textContent = `${round.hand.length}문제 중 ${round.done}문제를 풀었어요.`;
     $('#result-o').textContent = round.correct;
     $('#result-x').textContent = round.done - round.correct;
-    $('#result-scope').textContent = coverage(round.pool);
+    $('#result-scope').textContent = round.isCore ? '다시 풀면 같은 20문제가 다른 순서로 나와요.' : coverage();
     view('result');
     focusOn('#result-title', true);
   }
@@ -178,7 +187,9 @@ function mount({ chapters, topics, cards }) {
     else if (btn.hasAttribute('data-turn')) turn();
     else if (btn.hasAttribute('data-choice')) turn(Number(btn.dataset.choice));
   });
-  document.querySelectorAll('[data-start], #next-set').forEach(b => b.addEventListener('click', start));
+  document.querySelectorAll('[data-start]').forEach(b => b.addEventListener('click', () => start(false)));
+  $('#core-start').addEventListener('click', () => start(true));
+  $('#next-set').addEventListener('click', () => start(round.isCore));
   document.querySelectorAll('[data-home]').forEach(b => b.addEventListener('click', home));
   buildScope(); updateScope(); storageNote();
 }
